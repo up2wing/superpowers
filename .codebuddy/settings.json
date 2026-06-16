@@ -1,0 +1,17 @@
+{
+  "_comment": "Project-level CodeBuddy hook config: lets the superpowers repo itself activate Superpowers when opened as a workspace in CodeBuddy IDE (dogfooding). For user-level installation across all your projects, see .codebuddy-plugin/settings.json and docs/README.codebuddy.md.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CODEBUDDY_PROJECT_DIR/hooks/run-hook.cmd session-start",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

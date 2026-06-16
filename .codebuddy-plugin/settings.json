@@ -1,0 +1,17 @@
+{
+  "_comment": "User-level CodeBuddy IDE hook config template. Replace SUPERPOWERS_REPO_PATH with the absolute path to your superpowers checkout, then merge this `hooks` block into ~/.codebuddy/settings.json. See docs/README.codebuddy.md for the full procedure.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SUPERPOWERS_REPO_PATH/hooks/run-hook.cmd session-start",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
