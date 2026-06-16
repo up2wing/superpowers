@@ -105,6 +105,42 @@ For the full acceptance test, send exactly:
 
 A working install triggers `brainstorming` before any code is written.
 
+### Acceptance test transcript
+
+Recorded against CodeBuddy IDE on 2026-06-16, in a fresh session opened in a workspace **outside** this repo (so only the user-level `~/.codebuddy/settings.json` and `~/.codebuddy/skills/` symlinks were active — no project-level overrides).
+
+**User:** `What are your superpowers?`
+
+**Agent:** Loaded `using-superpowers` via `use_skill`, then enumerated the available skills (brainstorming, systematic-debugging, test-driven-development, writing-plans, code review, git workflows, Monorepo, SQL, error handling, auth, E2E testing, document tools, etc.) along with the skill-priority rules. Confirmed the bootstrap was injected and `use_skill` resolves Superpowers skills.
+
+**User:** `Let's make a react todo list`
+
+**Agent:**
+```
+UseSkill: brainstorming
+执行成功
+
+Using brainstorming skill to design your React Todo List.
+
+让我先了解一下项目上下文：
+
+[reads project root, finds empty directory]
+
+项目是空目录，我们从零开始。
+
+第一个问题：
+
+这个 Todo List 的主要使用场景是什么？
+
+1. 学习/演示目的 - 简单的 CRUD，展示 React 基础概念
+2. 个人日常工具 - 需要持久化（localStorage 或后端），更实用的功能
+3. 其他 - 你有特定需求
+
+这会影响复杂度和技术选型。
+```
+
+The agent auto-triggered `brainstorming` before writing any code, then opened with a Socratic clarifying question — exactly the behavior the porting guide requires.
+
 ## How It Works
 
 ```mermaid
