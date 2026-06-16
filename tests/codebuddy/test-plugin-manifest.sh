@@ -92,5 +92,31 @@ if "codebuddy-tools.md" not in skill_md:
         "Platform Adaptation"
     )
 
+# 6. .version-bump.json keeps the CodeBuddy manifest in lockstep with
+#    the rest of the harness manifests on every release.
+version_config = load_json(repo_root / ".version-bump.json")
+version_entries = version_config.get("files")
+if not isinstance(version_entries, list):
+    raise AssertionError(".version-bump.json must contain a files list")
+if not any(
+    entry.get("path") == ".codebuddy-plugin/plugin.json"
+    and entry.get("field") == "version"
+    for entry in version_entries
+    if isinstance(entry, dict)
+):
+    raise AssertionError(
+        ".version-bump.json must update .codebuddy-plugin/plugin.json version"
+    )
+
+# 7. The codex-plugin sync excludes the CodeBuddy directories so they
+#    don't leak into the embedded plugin shipped to the Codex fork.
+sync_script = (repo_root / "scripts" / "sync-to-codex-plugin.sh").read_text(encoding="utf-8")
+for needed in ('"/.codebuddy/"', '"/.codebuddy-plugin/"'):
+    if needed not in sync_script:
+        raise AssertionError(
+            f"scripts/sync-to-codex-plugin.sh EXCLUDES must list {needed} so the "
+            "CodeBuddy directories never ship to the Codex plugin fork"
+        )
+
 print("CodeBuddy plugin manifest, settings, and tool mapping look good")
 PY

@@ -46,6 +46,8 @@ EXCLUDES=(
   # Dotfiles and infra — top-level only
   "/.claude/"
   "/.claude-plugin/"
+  "/.codebuddy/"
+  "/.codebuddy-plugin/"
   "/.codex/"
   "/.cursor-plugin/"
   "/.git/"
