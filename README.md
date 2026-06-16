@@ -11,7 +11,7 @@ If this sounds like someone you know, definitely send them our way.
 
 ## Quickstart
 
-Give your agent Superpowers: [Claude Code](#claude-code), [Antigravity](#antigravity), [Codex App](#codex-app), [Codex CLI](#codex-cli), [Cursor](#cursor), [Factory Droid](#factory-droid), [Gemini CLI](#gemini-cli), [GitHub Copilot CLI](#github-copilot-cli), [Kimi Code](#kimi-code), [OpenCode](#opencode), [Pi](#pi).
+Give your agent Superpowers: [Claude Code](#claude-code), [Antigravity](#antigravity), [Codex App](#codex-app), [Codex CLI](#codex-cli), [CodeBuddy IDE](#codebuddy-ide), [Cursor](#cursor), [Factory Droid](#factory-droid), [Gemini CLI](#gemini-cli), [GitHub Copilot CLI](#github-copilot-cli), [Kimi Code](#kimi-code), [OpenCode](#opencode), [Pi](#pi).
 
 ## How it works
 
@@ -103,6 +103,41 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
   ```
 
 - Select `Install Plugin`.
+
+### CodeBuddy IDE
+
+CodeBuddy IDE has no marketplace plugin install command yet, so installation is done by cloning the repo and registering a SessionStart hook in CodeBuddy's settings.
+
+- Clone Superpowers:
+
+  ```bash
+  git clone https://github.com/obra/superpowers.git ~/superpowers
+  ```
+
+- Add the hook entry to `~/.codebuddy/settings.json` (replace the path with your actual checkout):
+
+  ```json
+  {
+    "hooks": {
+      "SessionStart": [
+        {
+          "matcher": "startup",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "/absolute/path/to/superpowers/hooks/run-hook.cmd session-start",
+              "timeout": 30
+            }
+          ]
+        }
+      ]
+    }
+  }
+  ```
+
+- Restart CodeBuddy and start a new session. CodeBuddy applies hook config to new sessions only.
+
+- Detailed docs: [docs/README.codebuddy.md](docs/README.codebuddy.md)
 
 ### Cursor
 
