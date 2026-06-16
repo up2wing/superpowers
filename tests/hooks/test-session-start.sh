@@ -75,7 +75,7 @@ function fail(message) {
 const shape = process.env.EXPECT_SHAPE;
 let context;
 
-if (shape === "nested") {
+if (shape === "nested" || shape === "codebuddy") {
   if (!hasOwn(payload, "hookSpecificOutput")) {
     fail("missing hookSpecificOutput");
   }
@@ -88,6 +88,13 @@ if (shape === "nested") {
   }
   if (hookOutput.hookEventName !== "SessionStart") {
     fail(`unexpected hookEventName: ${hookOutput.hookEventName}`);
+  }
+  if (shape === "codebuddy") {
+    if (payload.continue !== true) {
+      fail("codebuddy output missing top-level continue=true");
+    }
+  } else if (hasOwn(payload, "continue")) {
+    fail("nested output unexpectedly included a top-level continue field");
   }
   context = hookOutput.additionalContext;
 } else if (shape === "cursor") {
@@ -203,6 +210,31 @@ assert_command_output \
     "" \
     "$copilot_home" \
     COPILOT_CLI=1 \
+    CLAUDE_PLUGIN_ROOT="$REPO_ROOT" \
+    bash "$HOOK_UNDER_TEST"
+
+codebuddy_home="$(make_home codebuddy)"
+assert_command_output \
+    "CodeBuddy emits nested SessionStart additionalContext with continue=true" \
+    "codebuddy" \
+    "" \
+    "" \
+    "$codebuddy_home" \
+    CODEBUDDY_PROJECT_DIR="$REPO_ROOT" \
+    bash "$HOOK_UNDER_TEST"
+
+# Regression: CodeBuddy detection must take precedence over Claude Code's
+# branch when a session leaks both env vars (some launchers re-export
+# CLAUDE_PLUGIN_ROOT for compatibility). Otherwise we'd silently emit
+# without the CodeBuddy "continue": true field.
+codebuddy_with_claude_home="$(make_home codebuddy-with-claude-env)"
+assert_command_output \
+    "CodeBuddy branch wins when CLAUDE_PLUGIN_ROOT is also set" \
+    "codebuddy" \
+    "" \
+    "" \
+    "$codebuddy_with_claude_home" \
+    CODEBUDDY_PROJECT_DIR="$REPO_ROOT" \
     CLAUDE_PLUGIN_ROOT="$REPO_ROOT" \
     bash "$HOOK_UNDER_TEST"
 
